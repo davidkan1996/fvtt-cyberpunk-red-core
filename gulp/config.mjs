@@ -34,6 +34,10 @@ export const SOURCE_FILES = [
   { from: `${SRC_DIR}/cpr.js`, to: "" },
   { from: `${SRC_DIR}/environment.js`, to: "" },
   { from: `${SRC_DIR}/template.json`, to: "" },
+  { from: "CREDITS.md", to: "" },
+  { from: "FORK-NOTICE.md", to: "" },
+  { from: "LICENCE.md", to: "" },
+  { from: "README.md", to: "" },
 ];
 
 export const SOURCE_DIRS = [

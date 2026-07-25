@@ -2,6 +2,22 @@
 
 # Changelog
 
+## Version 0.92.4-program-defense.1
+
+### Bug Fixes
+
+- Correct loaded-program defense rolls to use `1d10 + DEF` without adding the
+  Netrunner's Interface rank or Interface-specific modifiers.
+- Keep defense, all-action, wound-state, situational, and Luck modifiers that
+  remain applicable to the program defense roll.
+
+### Attribution
+
+- This is an unofficial focused fork of The Project Red Team's
+  [FVTT Cyberpunk RED - Core](https://gitlab.com/cyberpunk-red-team/fvtt-cyberpunk-red-core),
+  based on its official `v0.92.4` release.
+- The original history, `LICENCE.md`, and `CREDITS.md` are preserved.
+
 ## Version 0.92.4
 
 ### Action Needed

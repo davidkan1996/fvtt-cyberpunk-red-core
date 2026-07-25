@@ -1,10 +1,10 @@
 {
-  "version": "DUMMY_VALUE",
+  "version": "v0.92.4-program-defense.1",
   "flags": {
     "featureVideoURL": ""
   },
   "id": "cyberpunk-red-core",
-  "title": "Cyberpunk RED - CORE",
+  "title": "Cyberpunk RED - CORE (Program Defense Fix)",
   "description": "Implementation of the Cyberpunk RED, Core Rules, for FVTT",
   "compatibility": {
     "minimum": 12,
@@ -15,6 +15,10 @@
     {
       "name": "The Project Red Team",
       "url": "https://gitlab.com/cyberpunk-red-team/fvtt-cyberpunk-red-core"
+    },
+    {
+      "name": "David (fork maintainer)",
+      "url": "https://github.com/davidkan1996/fvtt-cyberpunk-red-core"
     }
   ],
   "esmodules": ["cpr.js"],
@@ -656,8 +660,8 @@
   "primaryTokenAttribute": "derivedStats.hp",
   "secondaryTokenAttribute": null,
   "background": "systems/cyberpunk-red-core/images/Foundry-Background.webp",
-  "url": "https://gitlab.com/cyberpunk-red-team/fvtt-cyberpunk-red-core",
-  "manifest": "https://gitlab.com/api/v4/projects/22820629/packages/generic/fvtt-cyberpunk-red-core/latest/system.json",
-  "download": "DUMMY_VALUE",
+  "url": "https://github.com/davidkan1996/fvtt-cyberpunk-red-core",
+  "manifest": "https://github.com/davidkan1996/fvtt-cyberpunk-red-core/releases/latest/download/system.json",
+  "download": "https://github.com/davidkan1996/fvtt-cyberpunk-red-core/releases/download/v0.92.4-program-defense.1/fvtt-cyberpunk-red-core-v0.92.4-program-defense.1.zip",
   "license": "GPL v3"
 }

@@ -4,7 +4,7 @@
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "https://gitlab.com/cyberpunk-red-team/fvtt-cyberpunk-red-core/"
+    "url": "https://github.com/davidkan1996/fvtt-cyberpunk-red-core"
   },
   "license": "UNLICENSED",
   "scripts": {
@@ -15,7 +15,8 @@
     "extractPacks": "npx gulp extractPacks",
     "generateBabele": "npx gulp generateBabele",
     "installPackages": "npm i",
-    "api-docs": "npx jsdoc -c jsdoc.json"
+    "api-docs": "npx jsdoc -c jsdoc.json",
+    "test:program-defense": "node --test tests/program-defense-roll.test.mjs"
   },
   "engines": {
     "node": ">=15.0",

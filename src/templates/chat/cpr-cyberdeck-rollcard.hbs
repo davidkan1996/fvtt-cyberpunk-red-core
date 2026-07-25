@@ -60,7 +60,9 @@
         </div>
         <div class="d10-data-div">
           <div class="d10-data-details hide">
-            <div class="text-normal text-nowrap">{{roleName}}: {{roleValue}}</div>
+            {{#if includeRoleValue }}
+              <div class="text-normal text-nowrap">{{roleName}}: {{roleValue}}</div>
+            {{/if}}
             {{#if statName }}
               <div class="text-normal text-nowrap">{{statName}}: {{statValue}}</div>
             {{/if}}

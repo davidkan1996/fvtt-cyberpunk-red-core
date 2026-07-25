@@ -1,5 +1,12 @@
 # Cyberpunk RED - Welcome to The Street!
 
+> **Fork notice:** This repository is a focused fork of
+> [The Project Red Team's FVTT Cyberpunk RED - Core](https://gitlab.com/cyberpunk-red-team/fvtt-cyberpunk-red-core).
+> It preserves the original project history, licence, credits, and authorship.
+> The fork-specific change corrects loaded-program defense rolls so they use
+> `1d10 + DEF` without adding the Netrunner's Interface rank or Interface modifiers.
+> This fork is not an official release of The Project Red Team.
+
 ![Logo](src/images/Repo-Header.webp)
 
 <!-- markdownlint-disable-next-line MD033 -->

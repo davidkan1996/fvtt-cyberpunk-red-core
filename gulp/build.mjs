@@ -96,8 +96,10 @@ async function buildManifest() {
       ? process.env.REPO_URL
       : "http://example.com";
     const zipFile = process.env.CI ? process.env.ZIP_FILE : "cpr.zip";
-    const manifestUrl = `${repoUrl}/latest/${SYSTEM_FILE}`;
-    const downloadUrl = `${repoUrl}/${version}/${zipFile}`;
+    const manifestUrl =
+      process.env.MANIFEST_URL || `${repoUrl}/latest/${SYSTEM_FILE}`;
+    const downloadUrl =
+      process.env.DOWNLOAD_URL || `${repoUrl}/${version}/${zipFile}`;
 
     system.version = version;
     system.manifest = manifestUrl;

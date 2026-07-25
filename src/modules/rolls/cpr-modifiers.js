@@ -221,7 +221,10 @@ export default class CPRMod {
     }
 
     // Role Mods.
-    if (prototypeChain.includes("CPRRoleRoll")) {
+    if (
+      prototypeChain.includes("CPRRoleRoll") &&
+      rollData.includeRoleValue !== false
+    ) {
       const roleMods = allSituationalMods.filter(
         (m) => m.key === `bonuses.${SystemUtils.slugify(rollData.roleName)}`
       );

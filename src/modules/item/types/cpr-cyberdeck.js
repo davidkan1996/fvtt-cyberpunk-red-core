@@ -113,8 +113,7 @@ export default class CPRCyberdeckItem extends CPRItem {
         break;
       }
       case "def": {
-        cprRoll = new CPRRolls.CPRInterfaceRoll(
-          "defense",
+        cprRoll = new CPRRolls.CPRProgramDefenseRoll(
           roleName,
           roleValue,
           statName,
@@ -161,7 +160,9 @@ export default class CPRCyberdeckItem extends CPRItem {
       cprRoll.addMod(damageMods);
     } else {
       cprRoll.addMod(netrunnerMods);
-      cprRoll.addMod(roleMods);
+      if (cprRoll.includeRoleValue) {
+        cprRoll.addMod(roleMods);
+      }
       cprRoll.addMod(allActionsMods);
       cprRoll.addMod([
         {

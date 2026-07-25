@@ -650,8 +650,8 @@ export class CPRRoleRoll extends CPRRoll {
 /**
  * Interface Rolls are for most rolls made from the NET section of the Fight tab.
  * This includes regular interface actions like Pathfinder or Slide, but also
- * applies to attacks like Zap or from loaded programs. The only rolls this doesn't cover
- * are damage rolls from loaded programs (or zap).
+ * applies to attacks like Zap or from loaded programs. Program defense rolls use
+ * CPRProgramDefenseRoll because they do not add Interface.
  */
 export class CPRInterfaceRoll extends CPRRoleRoll {
   /**
@@ -667,6 +667,7 @@ export class CPRInterfaceRoll extends CPRRoleRoll {
     this.rollType = rollType;
     this.statName = statName;
     this.statValue = statValue ?? 0;
+    this.includeRoleValue = true;
 
     this.rollPrompt = `systems/${game.system.id}/templates/dialog/rolls/cpr-verify-net-roll-prompt.hbs`;
     this.rollCard = `systems/${game.system.id}/templates/chat/cpr-cyberdeck-rollcard.hbs`;
@@ -684,6 +685,22 @@ export class CPRInterfaceRoll extends CPRRoleRoll {
       this.statValue +
       this.luck
     );
+  }
+}
+
+/**
+ * A loaded program defends with its own DEF stat, not the Netrunner's Interface.
+ * This remains an InterfaceRoll subtype so defense, all-action, wound-state, and
+ * other native netrunning modifiers continue to be discovered and applied.
+ */
+export class CPRProgramDefenseRoll extends CPRInterfaceRoll {
+  constructor(roleName, roleValue, statName, statValue) {
+    super("defense", roleName, roleValue, statName, statValue);
+    this.includeRoleValue = false;
+  }
+
+  _computeBase() {
+    return this.initialRoll + this.totalMods() + this.statValue + this.luck;
   }
 }
 

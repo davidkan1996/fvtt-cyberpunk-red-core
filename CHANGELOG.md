@@ -2,6 +2,15 @@
 
 # Changelog
 
+## Unreleased
+
+### Bug Fixes
+
+- Limit the no-Interface exception to defense rolls originating from a loaded
+  program.
+- Preserve Interface and its applicable modifiers on Defense, Speed, Zap, and
+  every other native cyberdeck action.
+
 ## Version 0.92.4-program-defense.1
 
 ### Bug Fixes

@@ -647,11 +647,15 @@ export class CPRRoleRoll extends CPRRoll {
   }
 }
 
+export const interfaceRollOrigins = {
+  CYBERDECK_ACTION: "cyberdeckAction",
+  PROGRAM_ITEM: "programItem",
+};
+
 /**
  * Interface Rolls are for most rolls made from the NET section of the Fight tab.
- * This includes regular interface actions like Pathfinder or Slide, but also
- * applies to attacks like Zap or from loaded programs. Program defense rolls use
- * CPRProgramDefenseRoll because they do not add Interface.
+ * This includes regular cyberdeck actions like Pathfinder or Slide, but also
+ * applies to attacks from loaded programs.
  */
 export class CPRInterfaceRoll extends CPRRoleRoll {
   /**
@@ -661,13 +665,28 @@ export class CPRInterfaceRoll extends CPRRoleRoll {
    * @param {Number} roleValue - role value
    * @param {String} statName - Loaded program stat name (ATK or DEF)
    * @param {Number} statValue - Loaded program stat value
+   * @param {Object} options - explicit roll origin and Interface behavior
+   * @param {String} options.origin - cyberdeck action or loaded program item
+   * @param {Boolean} options.includeInterface - whether Interface is added
    */
-  constructor(rollType, roleName, roleValue, statName, statValue) {
+  constructor(
+    rollType,
+    roleName,
+    roleValue,
+    statName,
+    statValue,
+    options = {}
+  ) {
     super(roleName, roleValue);
+    const {
+      origin = interfaceRollOrigins.CYBERDECK_ACTION,
+      includeInterface = true,
+    } = options;
     this.rollType = rollType;
     this.statName = statName;
     this.statValue = statValue ?? 0;
-    this.includeRoleValue = true;
+    this.rollOrigin = origin;
+    this.includeInterface = includeInterface;
 
     this.rollPrompt = `systems/${game.system.id}/templates/dialog/rolls/cpr-verify-net-roll-prompt.hbs`;
     this.rollCard = `systems/${game.system.id}/templates/chat/cpr-cyberdeck-rollcard.hbs`;
@@ -681,7 +700,7 @@ export class CPRInterfaceRoll extends CPRRoleRoll {
     return (
       this.initialRoll +
       this.totalMods() +
-      this.roleValue +
+      (this.includeInterface ? this.roleValue : 0) +
       this.statValue +
       this.luck
     );
@@ -695,12 +714,10 @@ export class CPRInterfaceRoll extends CPRRoleRoll {
  */
 export class CPRProgramDefenseRoll extends CPRInterfaceRoll {
   constructor(roleName, roleValue, statName, statValue) {
-    super("defense", roleName, roleValue, statName, statValue);
-    this.includeRoleValue = false;
-  }
-
-  _computeBase() {
-    return this.initialRoll + this.totalMods() + this.statValue + this.luck;
+    super("defense", roleName, roleValue, statName, statValue, {
+      origin: interfaceRollOrigins.PROGRAM_ITEM,
+      includeInterface: false,
+    });
   }
 }
 

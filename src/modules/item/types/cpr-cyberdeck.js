@@ -104,7 +104,11 @@ export default class CPRCyberdeckItem extends CPRItem {
           roleName,
           roleValue,
           statName,
-          statValue
+          statValue,
+          {
+            origin: CPRRolls.interfaceRollOrigins.PROGRAM_ITEM,
+            includeInterface: true,
+          }
         );
         cprRoll.rollCardExtraArgs.program = program;
         cprRoll.rollCardExtraArgs.cyberdeck = this;
@@ -160,7 +164,7 @@ export default class CPRCyberdeckItem extends CPRItem {
       cprRoll.addMod(damageMods);
     } else {
       cprRoll.addMod(netrunnerMods);
-      if (cprRoll.includeRoleValue) {
+      if (cprRoll.includeInterface) {
         cprRoll.addMod(roleMods);
       }
       cprRoll.addMod(allActionsMods);
@@ -220,7 +224,17 @@ export default class CPRCyberdeckItem extends CPRItem {
       cprRoll.setNetCombat(zap);
     } else {
       if (interfaceAbility === "zap") rollType = "attack";
-      cprRoll = new CPRRolls.CPRInterfaceRoll(rollType, roleName, roleValue);
+      cprRoll = new CPRRolls.CPRInterfaceRoll(
+        rollType,
+        roleName,
+        roleValue,
+        undefined,
+        undefined,
+        {
+          origin: CPRRolls.interfaceRollOrigins.CYBERDECK_ACTION,
+          includeInterface: true,
+        }
+      );
       cprRoll.ability = interfaceAbility;
       cprRoll.rollCardExtraArgs.cyberdeck = this;
     }

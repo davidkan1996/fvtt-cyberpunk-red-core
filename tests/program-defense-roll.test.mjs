@@ -45,6 +45,9 @@ function actorWith(program) {
       effect("program-defense", "bonuses.defense", 2),
       effect("interface-effect", "bonuses.interface", 3),
       effect("all-actions", "bonuses.allActions", 1),
+      effect("speed-action", "bonuses.speed", 4),
+      effect("pathfinder-action", "bonuses.pathfinder", 5),
+      effect("zap-action", "bonuses.zap", 6),
     ],
     getWoundStateMods: () => -2,
   };
@@ -75,7 +78,8 @@ test("program defense adds DEF and applicable modifiers, but not Interface", () 
 
   assert.ok(roll instanceof CPRRolls.CPRProgramDefenseRoll);
   assert.ok(roll instanceof CPRRolls.CPRInterfaceRoll);
-  assert.equal(roll.includeRoleValue, false);
+  assert.equal(roll.rollOrigin, CPRRolls.interfaceRollOrigins.PROGRAM_ITEM);
+  assert.equal(roll.includeInterface, false);
   assert.equal(roll.roleValue, 6);
 
   roll.initialRoll = 7;
@@ -85,6 +89,59 @@ test("program defense adds DEF and applicable modifiers, but not Interface", () 
   // The bonuses.interface effect is intentionally inapplicable here.
   assert.equal(roll.totalMods(), 1);
   assert.equal(roll._computeBase(), 14);
+});
+
+test("cyberdeck Defense adds Interface and defense modifiers", () => {
+  const cyberdeck = Object.create(CPRCyberdeckItem.prototype);
+  const roll = cyberdeck._createInterfaceRoll(actorWith(null), {
+    interfaceAbility: "defense",
+    netRoleItem: role,
+  });
+
+  assert.ok(roll instanceof CPRRolls.CPRInterfaceRoll);
+  assert.equal(roll.rollOrigin, CPRRolls.interfaceRollOrigins.CYBERDECK_ACTION);
+  assert.equal(roll.includeInterface, true);
+  assert.equal(roll.roleValue, 6);
+  assert.equal(roll.ability, "defense");
+
+  roll.initialRoll = 7;
+  roll.luck = 2;
+
+  // 1d10 (7) + Interface (6) + mods (DEF 2 + Interface 3 + all 1 - wound 2)
+  // + LUCK (2).
+  assert.equal(roll.totalMods(), 4);
+  assert.equal(roll._computeBase(), 19);
+});
+
+test("other cyberdeck actions continue to add Interface", () => {
+  const cyberdeck = Object.create(CPRCyberdeckItem.prototype);
+  const cases = [
+    { ability: "speed", expectedMods: 6, expectedTotal: 21 },
+    { ability: "pathfinder", expectedMods: 7, expectedTotal: 22 },
+    { ability: "zap", expectedMods: 8, expectedTotal: 23 },
+  ];
+
+  cases.forEach(({ ability, expectedMods, expectedTotal }) => {
+    const roll = cyberdeck._createInterfaceRoll(actorWith(null), {
+      interfaceAbility: ability,
+      netRoleItem: role,
+    });
+
+    assert.ok(roll instanceof CPRRolls.CPRInterfaceRoll);
+    assert.equal(
+      roll.rollOrigin,
+      CPRRolls.interfaceRollOrigins.CYBERDECK_ACTION
+    );
+    assert.equal(roll.includeInterface, true);
+    assert.equal(roll.roleValue, 6);
+    assert.equal(roll.ability, ability);
+
+    roll.initialRoll = 7;
+    roll.luck = 2;
+
+    assert.equal(roll.totalMods(), expectedMods);
+    assert.equal(roll._computeBase(), expectedTotal);
+  });
 });
 
 test("program attacks continue to add Interface", () => {
@@ -104,7 +161,8 @@ test("program attacks continue to add Interface", () => {
   });
 
   assert.ok(roll instanceof CPRRolls.CPRInterfaceRoll);
-  assert.equal(roll.includeRoleValue, true);
+  assert.equal(roll.rollOrigin, CPRRolls.interfaceRollOrigins.PROGRAM_ITEM);
+  assert.equal(roll.includeInterface, true);
 
   roll.initialRoll = 7;
   roll.luck = 2;

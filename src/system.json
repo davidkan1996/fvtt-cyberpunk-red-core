@@ -1,5 +1,5 @@
 {
-  "version": "v0.92.4-program-defense.1",
+  "version": "v0.92.5",
   "flags": {
     "featureVideoURL": ""
   },
@@ -662,6 +662,6 @@
   "background": "systems/cyberpunk-red-core/images/Foundry-Background.webp",
   "url": "https://github.com/davidkan1996/fvtt-cyberpunk-red-core",
   "manifest": "https://github.com/davidkan1996/fvtt-cyberpunk-red-core/releases/latest/download/system.json",
-  "download": "https://github.com/davidkan1996/fvtt-cyberpunk-red-core/releases/download/v0.92.4-program-defense.1/fvtt-cyberpunk-red-core-v0.92.4-program-defense.1.zip",
+  "download": "https://github.com/davidkan1996/fvtt-cyberpunk-red-core/releases/download/v0.92.5/fvtt-cyberpunk-red-core-v0.92.5.zip",
   "license": "GPL v3"
 }

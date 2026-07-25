@@ -2,21 +2,16 @@
 
 # Changelog
 
-## Unreleased
-
-### Bug Fixes
-
-- Limit the no-Interface exception to defense rolls originating from a loaded
-  program.
-- Preserve Interface and its applicable modifiers on Defense, Speed, Zap, and
-  every other native cyberdeck action.
-
-## Version 0.92.4-program-defense.1
+## Version 0.92.5
 
 ### Bug Fixes
 
 - Correct loaded-program defense rolls to use `1d10 + DEF` without adding the
   Netrunner's Interface rank or Interface-specific modifiers.
+- Limit the no-Interface exception to defense rolls originating from a loaded
+  program.
+- Preserve Interface and its applicable modifiers on Defense, Speed, Zap, and
+  every other native cyberdeck action.
 - Keep defense, all-action, wound-state, situational, and Luck modifiers that
   remain applicable to the program defense roll.
 

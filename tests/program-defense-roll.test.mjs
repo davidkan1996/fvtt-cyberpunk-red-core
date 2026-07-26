@@ -19,6 +19,10 @@ const { default: CPRMod } = await import(
 const { default: CPRCyberdeckItem } = await import(
   `${codeRoot}/modules/item/types/cpr-cyberdeck.js`
 );
+const { default: CPRProgramItem } = await import(
+  `${codeRoot}/modules/item/types/cpr-program.js`
+);
+const { default: CPR } = await import(`${codeRoot}/modules/system/config.js`);
 
 function effect(id, key, value, isSituational = false) {
   return {
@@ -59,6 +63,27 @@ const role = {
     rank: "6",
   },
 };
+
+test("program disabled state is derived from current REZ", () => {
+  const program = Object.create(CPRProgramItem.prototype);
+  program.system = { rez: { value: 0 } };
+
+  assert.equal(program.isDisabled, true);
+  assert.equal(
+    Object.prototype.hasOwnProperty.call(program.system, "isDisabled"),
+    false
+  );
+
+  program.system.rez.value = 1;
+  assert.equal(program.isDisabled, false);
+});
+
+test("quickhack is available as a program class", () => {
+  assert.equal(
+    CPR.programClassList.quickhack,
+    "CPR.global.programClass.quickhack"
+  );
+});
 
 test("program defense adds DEF and applicable modifiers, but not Interface", () => {
   const program = {

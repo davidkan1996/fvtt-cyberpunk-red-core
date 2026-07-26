@@ -2,6 +2,13 @@
 
 # Changelog
 
+## Version 0.92.6
+
+### New Features
+
+- Add Quickhack as an additive class of the existing Program item type.
+- Expose a non-persistent `isDisabled` program state derived from current REZ.
+
 ## Version 0.92.5
 
 ### Bug Fixes

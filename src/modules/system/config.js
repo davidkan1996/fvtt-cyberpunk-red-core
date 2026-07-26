@@ -471,6 +471,7 @@ CPR.programClassList = {
   booster: "CPR.global.programClass.booster",
   defender: "CPR.global.programClass.defender",
   blackice: "CPR.global.programClass.blackice",
+  quickhack: "CPR.global.programClass.quickhack",
 };
 
 CPR.interfaceAbilities = {
